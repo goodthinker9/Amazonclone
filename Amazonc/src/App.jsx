@@ -1,19 +1,8 @@
-
-import React from 'react'
-import Header from './Components/Header/Header'
-import Carousel from './Components/Carousel/CarouselEffect'
-import Catagory from './Components/Catagory/catagory'
-import Product from './Components/Products/Product'
+import Routing from './Router'
 
 function App() {
-  return (
-    <>
-      <Header />
-      <Carousel/>
-      <Catagory/>
-      <Product/>
-    </>
-  )
+  return <Routing />
 }
 
 export default App
+// --- a/file:///c%3A/Users/guestNew/amazon-update/Amazonclone/Amazonc/src/Router.jsx
