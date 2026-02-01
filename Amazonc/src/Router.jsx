@@ -4,6 +4,7 @@ import Landing from './pages/Landing/Landing'
 import SignIn from './pages/Auth/Signup'
 import Payment from './pages/Payment/Payment'
 import Orders from './pages/Orders/Order'
+import Results from './pages/Results/Results'
 import Cart from './pages/Cart/Cart'
 
 function Routing() {
@@ -13,6 +14,7 @@ function Routing() {
       <Route path='/auth' element={<SignIn />} />
       <Route path='/payments' element={<Payment />} />
       <Route path='/orders' element={<Orders />} />
+      <Route path='/catagory/:catagoryName' element={<Results />} />
       <Route path='/cart' element={<Cart />} />
     </Routes>
   )
