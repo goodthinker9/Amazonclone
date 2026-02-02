@@ -7,9 +7,9 @@ import { productUrl } from '../../Api/endPoints'
 import ProductCard from '../../Components/Products/ProductCard'
 function Results() {
   const [results, setResults] = useState([]);
- const {catagoryName} = useParams(); 
+ const {categoryName} = useParams(); 
  useEffect(()=>{
-     axios.get (`${productUrl}/products/category/${catagoryName}`)
+     axios.get (`${productUrl}/products/category/${categoryName}`)
   .then((res)=>{
     console.log(res.data)
     setResults(res.data)
@@ -23,7 +23,7 @@ function Results() {
     <Layout>
      <section>
       <h1 style={{padding:"30px"}}>Results</h1>
-      <p style={{padding:"30px"}}>Catagory/{catagoryName}</p>
+      <p style={{padding:"30px"}}>Category/{categoryName}</p>
       <hr />
       <div className={classes.products_container}>
         {

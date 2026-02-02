@@ -1,10 +1,10 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import classes from './catagory.module.css'
-function CatagoryCard({data}) {
+import classes from './category.module.css'
+function CategoryCard({data}) {
   return (
-    <div className={classes.catagory}>
-        <Link to={`/catagory/${data.name}`} >
+    <div className={classes.category}>
+        <Link to={`/category/${data.name}`} >
             <span>
                 <h2>{data.title}</h2>
             </span>
@@ -15,4 +15,4 @@ function CatagoryCard({data}) {
   )
 }
 
-export default CatagoryCard;
+export default CategoryCard;

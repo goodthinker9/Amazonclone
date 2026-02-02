@@ -1,13 +1,13 @@
 import React from 'react'
 import LayOut from '../../Components/Layout/Layout'
 import Carousel from '../../Components/Carousel/CarouselEffect'
-import Catagory from '../../Components/Catagory/catagory'
+import Category from '../../Components/Category/Category'
 import Product from '../../Components/Products/Product'
 function Landing() {
   return (
     <LayOut>
        <Carousel/>
-       <Catagory/>
+       <Category/>
        <Product/>
     </LayOut>
   )

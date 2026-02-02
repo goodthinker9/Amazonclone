@@ -1,4 +1,4 @@
-export const catagoryInfos=[
+export const categoryInfos=[
     {title:"Electronics",
      name:"electronics",
      imgLink:"https://english.cdn.zeenews.com/sites/default/files/mobile1.png"
