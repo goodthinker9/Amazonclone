@@ -22,7 +22,10 @@ function ProductDetail() {
     }, []);
   return (
     <Layout>
-        {isloading ? <Loder /> : <ProductCard product={product}/>}
+        {isloading ? <Loder /> : <ProductCard product={product}
+        flex={true}
+        renderDescription={true}
+        />}
     </Layout>
     
   )
