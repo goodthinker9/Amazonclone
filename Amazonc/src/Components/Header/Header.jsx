@@ -10,7 +10,8 @@ function Header() {
   const [{basket}, dispatch] = useContext(DataContext);
 
   return (
-    <section>
+    
+    <section className={classes.fixed}>
         <section className={classes.header__container}>
             <div className={classes.logo__container}>
               <Link to="/">
