@@ -1,11 +1,24 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import Rating from '@mui/material/Rating';
 import CurrencyFormat from '../CurrencyFormat/CurrencyFormat';
 import classes from './Product.module.css';
 import { Link } from 'react-router-dom';
+import { DataContext } from '../DataProvider/DataProvider';
+import { Types } from '../../utility/action.type';
 
 function ProductCard({ product, flex, renderDescription }) {
     const { image, title, id, rating = { rate: 0, count: 0 }, price, description } = product;
+
+    const [state, dispatch] = useContext(DataContext);
+    const addTocart = () => {
+        dispatch({
+            type: Types.ADD_TO_BASKET,
+            item: {
+                ...product,
+                quantity: 1,
+            },
+        });
+    };
 
     console.log('product:', product);
 
@@ -24,7 +37,7 @@ function ProductCard({ product, flex, renderDescription }) {
                 <div>
                     <CurrencyFormat amount={price} />
                 </div>
-                <button className={classes.button}>Add to cart</button>
+                <button className={classes.button} onClick={addTocart}>Add to cart</button>
             </div>
         </div>
     );

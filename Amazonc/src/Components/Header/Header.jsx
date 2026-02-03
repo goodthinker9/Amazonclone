@@ -1,11 +1,14 @@
-import React from 'react'
+import React,{useContext} from 'react'
 import {Link} from 'react-router-dom'
 import { CiSearch } from "react-icons/ci";
 import { BiCart } from "react-icons/bi";
 import { SlLocationPin } from "react-icons/sl";
 import classes from './Heade.module.css'
 import LowerHeader from './LowerHeader'
+import { DataContext } from '../DataProvider/DataProvider';
 function Header() {
+  const [{basket}, dispatch] = useContext(DataContext);
+
   return (
     <section>
         <section className={classes.header__container}>
@@ -50,7 +53,7 @@ function Header() {
                  </Link>
                  <Link to='/cart' className={classes.cart}>
                  <BiCart size={35}/>
-                 <span>0</span>
+                 <span>{basket.length}</span>
                  </Link>
               </div>
             </div>
