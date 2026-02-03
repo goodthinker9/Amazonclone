@@ -24,7 +24,8 @@ const [isLoading, setIsLoading] = useState(false);
            <section className={classes.products_container}>
       {
         Products.map((singleProduct) => (
-          <ProductCard product={singleProduct} key={singleProduct.id} />
+          <ProductCard product={singleProduct} key={singleProduct.id}
+          renderadd={true} />
         ))
       }
     </section>

@@ -33,7 +33,9 @@ function Results() {
               <div className={classes.products_container}>
         {
           results?.map((product)=>(
-            <ProductCard product={product} key={product.id}/>
+            <ProductCard product={product} key={product.id}
+            renderDescription={false}
+            renderadd={true}/>
           ))
         }
 

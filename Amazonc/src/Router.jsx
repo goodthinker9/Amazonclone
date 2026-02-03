@@ -6,7 +6,7 @@ import Payment from './pages/Payment/Payment'
 import Orders from './pages/Orders/Order'
 import Results from './pages/Results/Results'
 import Cart from './pages/Cart/Cart'
-import ProductDetail from './pages/ProductDetail/productDetail'
+import ProductDetail from './pages/ProductDetail/ProductDetail'
 
 function Routing() {
   return (

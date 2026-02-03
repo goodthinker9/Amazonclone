@@ -25,6 +25,7 @@ function ProductDetail() {
         {isloading ? <Loder /> : <ProductCard product={product}
         flex={true}
         renderDescription={true}
+        renderadd={true}
         />}
     </Layout>
     

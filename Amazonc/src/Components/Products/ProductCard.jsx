@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { DataContext } from '../DataProvider/DataProvider';
 import { Types } from '../../utility/action.type';
 
-function ProductCard({ product, flex, renderDescription }) {
+function ProductCard({ product, flex, renderDescription,renderadd }) {
     const { image, title, id, rating = { rate: 0, count: 0 }, price, description } = product;
 
     const [state, dispatch] = useContext(DataContext);
@@ -37,7 +37,11 @@ function ProductCard({ product, flex, renderDescription }) {
                 <div>
                     <CurrencyFormat amount={price} />
                 </div>
-                <button className={classes.button} onClick={addTocart}>Add to cart</button>
+
+                {
+                    renderadd &&<button className={classes.button} onClick={addTocart}>Add to cart</button>
+
+                }
             </div>
         </div>
     );
