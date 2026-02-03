@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom';
 import classes from "./Cart.module.css";
 function Cart() {
   const [{basket,user},dispatch]=useContext(DataContext);
-  const total=basket?.reduce((amount,item)=>amount+item.price,0);
+  const total=basket?.reduce((amount,item)=>amount+(item.price * item.amount),0);
   return (
     <Layout>
        <section className={classes.container}>

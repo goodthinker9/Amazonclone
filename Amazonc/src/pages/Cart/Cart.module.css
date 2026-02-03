@@ -10,6 +10,9 @@
 .cart_container{
   padding: 20px; 
 }
+.container div:not(.subtotal){
+    height: auto !important;
+}
 .cart_container h2,
 .cart_container h3{
   padding: 10px;
