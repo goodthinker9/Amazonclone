@@ -56,3 +56,7 @@
 .login__container form button:hover{
     background-color: #ddb347;
 }
+.error{
+    color: red;
+    margin-top: 10px;
+}

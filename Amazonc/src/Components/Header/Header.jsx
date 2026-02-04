@@ -6,8 +6,9 @@ import { SlLocationPin } from "react-icons/sl";
 import classes from './Heade.module.css'
 import LowerHeader from './LowerHeader'
 import { DataContext } from '../DataProvider/DataProvider';
+import {auth} from '../../utility/firebase';
 function Header() {
-  const [{basket}, dispatch] = useContext(DataContext);
+  const [{ user,basket}, dispatch] = useContext(DataContext);
   const totalItem=basket?.reduce((amount,item)=>amount+item.amount,0);
   return (
     
@@ -42,10 +43,22 @@ function Header() {
                   </select>
                   </Link>
               
-                 <Link to="/auth">
-                 
-                    <p>Sign In</p>
-                    <span>account & Lists</span>
+                 <Link to={ !user && "/auth" }>
+                  <div>
+                    {user?(
+                       <>
+                       <p>Hello,{user?.email.split('@')[0]}</p>
+                       <span onClick={()=>auth.signOut()}>Signout</span>
+                       </>
+                    ):(
+                      <><p>Hello,Sign in</p>
+                       <span>Account & Lists</span>
+                      </>
+                    )}
+                    
+
+                     
+                  </div>
                  
                  </Link>
                  <Link to='/orders'>
