@@ -13,6 +13,26 @@
 .container div:not(.subtotal){
     height: auto !important;
 }
+.cart_product{
+    display: flex;
+    gap: 10px;
+
+}
+.quantity_control{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+}
+.quantity_button{
+    width: 30px;
+    height: 30px;
+    border: none;
+    background-color: var(--primary-color);
+    border-radius: 5px;
+    cursor: pointer;
+}
 .cart_container h2,
 .cart_container h3{
   padding: 10px;

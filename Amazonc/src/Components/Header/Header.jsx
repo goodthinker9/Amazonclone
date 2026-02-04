@@ -8,7 +8,7 @@ import LowerHeader from './LowerHeader'
 import { DataContext } from '../DataProvider/DataProvider';
 function Header() {
   const [{basket}, dispatch] = useContext(DataContext);
-
+  const totalItem=basket?.reduce((amount,item)=>amount+item.amount,0);
   return (
     
     <section className={classes.fixed}>
@@ -54,7 +54,7 @@ function Header() {
                  </Link>
                  <Link to='/cart' className={classes.cart}>
                  <BiCart size={35}/>
-                 <span>{basket.length}</span>
+                 <span>{totalItem}</span>
                  </Link>
               </div>
             </div>

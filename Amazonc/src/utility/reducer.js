@@ -26,6 +26,20 @@ export const reducer = (state, action) => {
                     basket: updatedBasket
                 }
             }
+    case Types.REMOVE_FROM_BASKET:
+        const index = state.basket.findIndex((item) => item.id === action.id);
+        const newBaseket = [...state.basket];
+        if (index >= 0) {
+            if (newBaseket[index].amount > 1) {
+                newBaseket[index] = { ...newBaseket[index], amount: newBaseket[index].amount - 1 };
+            } else {
+                newBaseket.splice(index, 1);
+            }
+            return {
+                ...state,
+                basket: newBaseket
+            };
+        }
     default:
         return state;
  }
