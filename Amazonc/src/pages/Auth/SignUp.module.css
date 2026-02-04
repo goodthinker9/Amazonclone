@@ -1,0 +1,53 @@
+.signup_container{
+    width: 300px;
+    margin: auto;
+    margin-top: 50px;
+    padding: 20px;
+    border: 1px solid rgb(193, 193, 193);
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    background-color: white;
+}
+.signup_container h2{
+    text-align: center;
+    margin-bottom: 20px;
+}
+.input_group{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+.input_group label{
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+.input_group input{
+    padding: 8px;
+    border: 1px solid rgb(193, 193, 193);
+    border-radius: 3px;
+}
+.signup_button{
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.signup_button:hover{
+    background-color: var(--primary-color-dark);
+}
+.signup_container p{
+    text-align: center;
+    margin-top: 15px;
+}
+.signup_container p a{
+    color: var(--primary-color);
+    text-decoration: none;
+}
+.signup_container p a:hover{
+    text-decoration: underline;
+}
+
