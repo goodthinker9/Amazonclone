@@ -42,7 +42,7 @@ function Header() {
                   </select>
                   </Link>
               
-                 <Link to="/signup">
+                 <Link to="/auth">
                  
                     <p>Sign In</p>
                     <span>account & Lists</span>

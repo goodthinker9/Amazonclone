@@ -1,53 +1,58 @@
-.signup_container{
-    width: 300px;
-    margin: auto;
-    margin-top: 50px;
-    padding: 20px;
-    border: 1px solid rgb(193, 193, 193);
-    border-radius: 5px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    background-color: white;
-}
-.signup_container h2{
-    text-align: center;
-    margin-bottom: 20px;
-}
-.input_group{
+.login{
+    height: 100vh;
     display: flex;
     flex-direction: column;
-    margin-bottom: 15px;
+    align-items: center;
 }
-.input_group label{
-    margin-bottom: 5px;
-    font-weight: bold;
+.login img{
+    margin: 30px auto;
+    object-fit: contain;
+    width: 100px;
 }
-.input_group input{
-    padding: 8px;
-    border: 1px solid rgb(193, 193, 193);
+.login__container{
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid lightgray;
+    padding: 20px;
+    border-radius: 5px;
+}
+.login__container h1{
+    font-size: 25px;
+    margin: 20px 0;
+}
+.login__container form{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.login__container form div{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.login__container form input{
+    margin-bottom: 10px;
+    background-color: white;
+    padding: 8px 16px;
+    width: 100%;
+    border:none;
+    border: 1px solid gray;
     border-radius: 3px;
 }
-.signup_button{
+.login__container form input:focus{
+    outline: 2px solid skyblue;
+}
+.login__container form button{
+    background-color: #f0c14b;
+    border: 1px solid;
+    margin-top: 10px;
     width: 100%;
-    padding: 10px;
-    border: none;
-    background-color: var(--primary-color);
-    color: white;
-    font-size: 16px;
+    border-color: #a88734 #9c7e31 #846a29;
+    padding: 8px 16px;
     border-radius: 5px;
     cursor: pointer;
 }
-.signup_button:hover{
-    background-color: var(--primary-color-dark);
+.login__container form button:hover{
+    background-color: #ddb347;
 }
-.signup_container p{
-    text-align: center;
-    margin-top: 15px;
-}
-.signup_container p a{
-    color: var(--primary-color);
-    text-decoration: none;
-}
-.signup_container p a:hover{
-    text-decoration: underline;
-}
-
