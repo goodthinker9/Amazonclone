@@ -5,6 +5,7 @@ import { DataContext } from '../../Components/DataProvider/DataProvider'
 import ProductCard from '../../Components/Products/ProductCard'
 import {useStripe, useElements,CardElement} from '@stripe/react-stripe-js';
 import CurrencyFormat from '../../Components/CurrencyFormat/CurrencyFormat'
+import { axiosInstance} from "../../Api/axios"
 
 
 function Payment() {
@@ -18,8 +19,34 @@ const [cardError,setCardError]=useState(null)
  const handleChange=(e)=>{
   e?.error?.message? setCardError(e.error.message):setCardError("")
  }
-
   const total=basket?.reduce((amount,item)=>amount+(item.price * item.amount),0);
+
+const handlePayment=async(e)=>{
+e.preventDefault()
+
+try{
+
+const response=await axiosInstance({
+  method:"POST",
+  url:`/payments/create?total=${total *100}`
+})
+
+console.log(response.data)
+const clientSecret=response.data?.clientSecret;
+
+const confirmation = await stripe.confirmCardPayment(
+  clientSecret,
+  {
+    payment_method: {
+      card: elements.getElement(CardElement),
+    },
+  }
+);
+console.log(confirmation)
+}catch(error){
+  console.error("Payment error:", error);
+}
+}
 
   return (
     <Layout>
@@ -40,7 +67,14 @@ const [cardError,setCardError]=useState(null)
               <h3>Review item and delivery</h3>
                 <div className={classes.kalid}>
                   {
-                    basket?.map((item)=>(<ProductCard product={item} flex={flex}/>))
+                    basket?.map((item) => (
+                     <ProductCard
+                         key={item.id}
+                         product={item}
+                         flex={flex}
+                />
+                   ))
+
                   }
                 </div>
             </div>
@@ -50,12 +84,12 @@ const [cardError,setCardError]=useState(null)
               <h3>payment method</h3>
               <div className={classes.payment__card__container}>
                 <div className={classes.payment__details}>
-                  <form action="">
-                    {
-                      cardError && <small style={{color:"red"}}>{cardError}</small>
-                    }
-                    <CardElement onChange={handleChange}/>
-                  </form>
+                  <form onSubmit={handlePayment}>
+                   {cardError && <small style={{ color: "red" }}>{cardError}</small>}
+                   <CardElement onChange={handleChange} />
+                 
+                </form>
+
                 </div>
               </div>
             </div>
@@ -65,7 +99,7 @@ const [cardError,setCardError]=useState(null)
                  <p>total item |</p> <CurrencyFormat amount={total}/>
                 </span>
               </div>
-              <button>
+              <button type='submit'>
                 Pay Now
               </button>
             </div>

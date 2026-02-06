@@ -20,7 +20,6 @@ function ProductCard({ product, flex, renderDescription,renderadd }) {
         });
     };
 
-    console.log('product:', product);
 
     return (
         <div className={`${classes.card__container} ${flex ? classes.product__flexed : ''}`}>
