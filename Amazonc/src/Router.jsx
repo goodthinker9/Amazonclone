@@ -7,13 +7,22 @@ import Orders from './pages/Orders/Order'
 import Results from './pages/Results/Results'
 import Cart from './pages/Cart/Cart'
 import ProductDetail from './pages/ProductDetail/ProductDetail'
+import {Elements} from '@stripe/react-stripe-js';
+import {loadStripe} from '@stripe/stripe-js';
 
+const stripePromise = loadStripe('pk_test_51SxKfaQy2FK82628GM7ieT6BcgRKOj7U3STusyTtKfjIGiKEi2rrOa7MHMjqntgkM4SX72Gwbn5LOp5bwFxpJoQI001sVqpD1D');
 function Routing() {
+
   return (
     <Routes>
       <Route path='/' element={<Landing />} />
       <Route path='/auth' element={<Auth />} />
-      <Route path='/payments' element={<Payment />} />
+      <Route path='/payments' element={
+
+          <Elements stripe={stripePromise}>
+            <Payment />
+           </Elements>
+         } />
       <Route path='/orders' element={<Orders />} />
       <Route path='/category/:categoryName' element={<Results />} />
       <Route path='/products/:productId' element={<ProductDetail />} />
