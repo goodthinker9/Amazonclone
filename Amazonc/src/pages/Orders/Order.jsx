@@ -1,36 +1,40 @@
-import React, { useContext, useEffect, useState } from 'react'
-import Layout from '../../Components/Layout/Layout'
-import { db } from '../../utility/firebase'
-import { DataContext } from '../../Components/DataProvider/DataProvider'
-import classes from './Order.module.css'
-import ProductCard from '../../Components/Products/ProductCard'
+import React, { useContext, useEffect, useState } from 'react';
+import Layout from '../../Components/Layout/Layout';
+import { db } from '../../utility/firebase';
+import { DataContext } from '../../Components/DataProvider/DataProvider';
+import classes from './Order.module.css';
+import ProductCard from '../../Components/Products/ProductCard';
+import { collection, doc, onSnapshot, query, orderBy } from 'firebase/firestore';
 
 function Order() {
-  const [{ user }, dispatch] = useContext(DataContext)
-  const [orders, setOrders] = useState([])
+  const [{ user }] = useContext(DataContext);
+  const [orders, setOrders] = useState([]);
 
   useEffect(() => {
     if (!user) {
-      setOrders([])
-      return
+      setOrders([]);
+      return;
     }
 
-    const unsubscribe = db
-      .collection("user")
-      .doc(user.uid)
-      .collection("orders")
-      .orderBy("created", "desc")
-      .onSnapshot((snapshot) => {
-        setOrders(
-          snapshot.docs.map((doc) => ({
-            id: doc.id,
-            data: doc.data(),
-          }))
-        )
-      })
+    // Reference to the user's orders
+    const ordersRef = collection(doc(collection(db, "users"), user.uid), "orders");
 
-    return () => unsubscribe()
-  }, [user])
+    // Query orders by 'created' descending
+    const q = query(ordersRef, orderBy("created", "desc"));
+
+    // Listen to changes in real-time
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      setOrders(
+        snapshot.docs.map((doc) => ({
+          id: doc.id,
+          data: doc.data(),
+        }))
+      );
+    });
+
+    // Cleanup listener
+    return () => unsubscribe();
+  }, [user]);
 
   return (
     <Layout>
@@ -38,26 +42,26 @@ function Order() {
         <div className={classes.orders__container}>
           <h2>Your Orders</h2>
 
-          <div>
-            {orders?.length === 0 && (
-              <div style={{ padding: "20px" }}>
-                You don't have any orders yet
-              </div>
-            )}
-          </div>
+          {orders?.length === 0 && (
+            <div style={{ padding: "20px" }}>
+              You don't have any orders yet
+            </div>
+          )}
 
           <div>
-            {orders?.map((eachorder) => (
-              <div key={eachorder.id }>
+            {orders?.map((eachOrder, i) => (
+              <div key={i}>
                 <hr />
-                <p>Order ID: {eachorder?.id}</p>
+               <div className={classes.order__header}>
+                 <span className={classes.order__id}>Order ID: {eachOrder?.id}</span>
+                <span className={classes.order__created}>
+                    {new Date(eachOrder?.data?.created * 1000).toLocaleString()}
+                 </span>
+             </div>
 
-                {eachorder?.data?.basket?.map((order) => (
-                  <ProductCard
-                    key={order.id}
-                    flex={true}
-                    product={order}
-                  />
+
+                {eachOrder?.data?.basket?.map((order) => (
+                  <ProductCard key={order.id} flex={true} product={order} />
                 ))}
               </div>
             ))}
@@ -65,7 +69,7 @@ function Order() {
         </div>
       </section>
     </Layout>
-  )
+  );
 }
 
-export default Order
+export default Order;

@@ -41,6 +41,11 @@ export const reducer = (state, action) => {
                 basket: newBaseket
             };
         }
+         case Types.EMPTY_BASKET:
+            return{
+                ...state,
+                basket:[]
+            }
         case Types.SET_USER:
             return {
                 ...state,

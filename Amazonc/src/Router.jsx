@@ -30,7 +30,7 @@ function Routing() {
 
       <Route path='/orders' element={
         
-            <ProtectedRoute msg="you must login in to access your orders" redirect="//orders">
+            <ProtectedRoute msg="you must login in to access your orders" redirect="/orders">
               <Elements stripe={stripePromise}>
               <Orders />
               </Elements>

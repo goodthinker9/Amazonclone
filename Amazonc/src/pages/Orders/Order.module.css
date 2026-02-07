@@ -19,3 +19,24 @@
 .orders__container div{
     height: auto !important;
 }
+.order__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  font-weight: 600;
+  font-size: 16px;
+  color: #333;
+}
+
+.order__id {
+  color: #1a73e8; /* blue color for ID */
+  font-weight: 700;
+  word-break: break-all; /* in case the ID is long */
+}
+
+.order__created {
+  font-size: 14px;
+  color: #666;
+  font-style: italic;
+}

@@ -1,64 +1,162 @@
-.payment__header{
-   padding: 20px;
-   text-align: center;
-   font-size: 24px;
-   background-color: rgb(234,237,237); 
-}
-.payment{
-    padding: 30px;
-}
-.flex{
-  display: flex;
-  justify-content:center;
-  gap: 20px;
-  margin-top: 20px;
- 
-}
-.flex h3{
-    min-width: 300px;
-}
-.flex img{
-    width:200px !important;
-}
-.flex div{
-    height: auto !important;
-}
-.kalid{
-    display: flex;
-    gap: 30px;
-}
-.payment__card__container{
-    max-width: 350px;
-    width: 100%;
-}
-.payment__details{
-  font-size: 20px;  
-}
-.payment__price{
-    padding: 20px;
-}
-.payment__price > div{
-    display: flex;
-    gap: 10px;
-    font-size: 16px;
-}
-.payment__price button {
-    margin-top: 15px;
-    width: 50%;
-   margin-left: 170px;
-    border: none;
-    background-color: var(--primary-color);
-    border-radius: 5px;
-    padding: 8px 10px;
-    cursor: pointer;
+/* =============================
+   PAYMENT PAGE CONTAINER
+============================= */
+.payment {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
 }
 
-.payment__price button:hover {
-    background-color: var(--primary-shade);
+/* =============================
+   HEADER
+============================= */
+.payment__header {
+  font-size: 22px;
+  font-weight: 600;
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 20px;
 }
-@media screen and (max-width:768px){
-    .flex{
-        flex-direction:column;
-    }
+
+/* =============================
+   FLEX SECTIONS
+============================= */
+.flex {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
 }
-    
+
+.flex h3 {
+  min-width: 180px;
+  font-size: 18px;
+}
+
+/* =============================
+   REVIEW ITEMS (COMPACT)
+============================= */
+.kalid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Override ProductCard styles ONLY in payment page */
+.kalid :global(.card__container) {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 12px;
+  border: 1px solid #e6e6e6;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+/* Smaller product image */
+.kalid :global(.card__container img) {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  padding: 0;
+}
+
+/* Compact text */
+.kalid :global(.card__container h3) {
+  font-size: 15px;
+  margin: 0 0 6px;
+}
+
+/* Reduce rating spacing */
+.kalid :global(.rating) {
+  padding: 4px 0;
+}
+
+/* Hide add-to-cart button */
+.kalid :global(.button) {
+  display: none !important;
+}
+
+/* =============================
+   PAYMENT CARD
+============================= */
+.payment__card__container {
+  flex: 1;
+  min-width: 320px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  background-color: #fff;
+}
+
+/* =============================
+   PAYMENT FORM
+============================= */
+.payment__details form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Stripe card input */
+.StripeElement {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* =============================
+   BUTTON
+============================= */
+button {
+  padding: 12px;
+  background-color: #f0c14b;
+  border: 1px solid #a88734;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #e2b33b;
+}
+
+/* =============================
+   LOADING
+============================= */
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* =============================
+   TOTAL PRICE
+============================= */
+.payment__price {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* =============================
+   RESPONSIVE
+============================= */
+@media (max-width: 768px) {
+  .flex {
+    flex-direction: column;
+  }
+
+  .flex h3 {
+    min-width: unset;
+  }
+
+  .payment__card__container {
+    width: 100%;
+  }
+}

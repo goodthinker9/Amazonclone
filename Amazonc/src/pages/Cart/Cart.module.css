@@ -77,3 +77,36 @@
     }
 
 }
+
+
+.orders__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.order__card {
+  margin-bottom: 20px;
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.order__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  font-weight: 600;
+}
+
+.order__id {
+  color: #1a73e8;
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.order__created {
+  font-size: 14px;
+  color: #666;
+  font-style: italic;
+}
