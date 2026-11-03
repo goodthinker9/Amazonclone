@@ -15,24 +15,11 @@ function Order() {
       setOrders([]);
       return;
     }
-
-    // Reference to the user's orders
-    const ordersRef = collection(doc(collection(db, "users"), user.uid), "orders");
-
-    // Query orders by 'created' descending
-    const q = query(ordersRef, orderBy("created", "desc"));
-
-    // Listen to changes in real-time
+    const ordersRef = collection(doc(collection(db, 'users'), user.uid), 'orders');
+    const q = query(ordersRef, orderBy('created', 'desc'));
     const unsubscribe = onSnapshot(q, (snapshot) => {
-      setOrders(
-        snapshot.docs.map((doc) => ({
-          id: doc.id,
-          data: doc.data(),
-        }))
-      );
+      setOrders(snapshot.docs.map((doc) => ({ id: doc.id, data: doc.data() })));
     });
-
-    // Cleanup listener
     return () => unsubscribe();
   }, [user]);
 
@@ -43,23 +30,18 @@ function Order() {
           <h2>Your Orders</h2>
 
           {orders?.length === 0 && (
-            <div style={{ padding: "20px" }}>
-              You don't have any orders yet
-            </div>
+            <div style={{padding: '20px'}}>You don&apos;t have any orders yet.</div>
           )}
 
-          <div>
+          <div className={classes.timeline}>
             {orders?.map((eachOrder, i) => (
-              <div key={i}>
-                <hr />
-               <div className={classes.order__header}>
-                 <span className={classes.order__id}>Order ID: {eachOrder?.id}</span>
-                <span className={classes.order__created}>
+              <div key={i} className={classes.order__entry}>
+                <div className={classes.order__header}>
+                  <span className={classes.order__id}>Order ID: {eachOrder?.id}</span>
+                  <span className={classes.order__created}>
                     {new Date(eachOrder?.data?.created * 1000).toLocaleString()}
-                 </span>
-             </div>
-
-
+                  </span>
+                </div>
                 {eachOrder?.data?.basket?.map((order) => (
                   <ProductCard key={order.id} flex={true} product={order} />
                 ))}
